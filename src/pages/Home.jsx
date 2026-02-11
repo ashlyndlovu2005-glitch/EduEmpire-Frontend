@@ -41,7 +41,7 @@ export default function Home() {
                     </p>
 
                     <div className="home-buttons">
-                        <button className="primary" onClick={() => navigate("/school")}>
+                        <button className="primary" onClick={() => navigate("/choose")}>
                             Enter School
                         </button>
                         <button className="secondary" onClick={() => navigate("/profile")}>

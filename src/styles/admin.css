@@ -1,0 +1,174 @@
+* {
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+  }
+  
+  .admin-container {
+    display: flex;
+    height: 100vh;
+    background: radial-gradient(circle at top, #12001f 0%, #050008 60%);
+    color: white;
+    overflow: hidden;
+  }
+  
+  /* SIDEBAR */
+  .admin-sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #0c0016, #040007);
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 10px 0 40px rgba(124,44,255,0.25);
+    border-right: 1px solid rgba(124,44,255,0.2);
+  }
+  
+  .admin-sidebar h2 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+    color: #b983ff;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(185,131,255,0.8);
+  }
+  
+  /* NAV BUTTONS */
+  .admin-sidebar button {
+    background: rgba(124,44,255,0.05);
+    border: 1px solid rgba(124,44,255,0.15);
+    color: #ccc;
+    padding: 14px 18px;
+    border-radius: 14px;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Neon glow effect */
+  .admin-sidebar button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(124,44,255,0.6), transparent);
+    opacity: 0;
+    transition: 0.4s;
+  }
+  
+  .admin-sidebar button:hover::before {
+    opacity: 1;
+  }
+  
+  .admin-sidebar button:hover {
+    color: white;
+    background: rgba(124,44,255,0.2);
+    transform: translateX(8px);
+    box-shadow: 0 0 25px rgba(124,44,255,0.8);
+  }
+  
+  /* MAIN */
+  .admin-main {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+    animation: fadeIn 0.8s ease;
+  }
+  
+  /* HEADER */
+  .admin-main h1 {
+    font-size: 2.4rem;
+    background: linear-gradient(90deg, #c77dff, #7b2cff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+  }
+  
+  /* STATS GRID */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap: 25px;
+  }
+  
+  /* STAT CARDS */
+  .card {
+    background: linear-gradient(145deg, rgba(124,44,255,0.12), rgba(0,0,0,0.9));
+    border-radius: 22px;
+    padding: 28px;
+    text-align: center;
+    border: 1px solid rgba(124,44,255,0.25);
+    box-shadow: 0 0 40px rgba(124,44,255,0.15);
+    backdrop-filter: blur(10px);
+    transition: 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(124,44,255,0.6), transparent);
+    opacity: 0;
+    transition: 0.4s;
+  }
+  
+  .card:hover::after {
+    opacity: 1;
+  }
+  
+  .card:hover {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow: 0 0 80px rgba(124,44,255,0.6);
+  }
+  
+  /* Numbers */
+  .card b {
+    display: block;
+    margin-top: 10px;
+    font-size: 2.5rem;
+    color: #c77dff;
+    text-shadow: 0 0 20px rgba(199,125,255,0.8);
+  }
+  
+  /* Mobile */
+  @media (max-width: 768px) {
+    .admin-container {
+      flex-direction: column;
+    }
+  
+    .admin-sidebar {
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-around;
+      padding: 12px;
+    }
+  
+    .admin-sidebar h2 {
+      display: none;
+    }
+  
+    .admin-sidebar button {
+      font-size: 13px;
+      padding: 10px;
+    }
+  
+    .admin-main {
+      padding: 20px;
+    }
+  }
+  
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(25px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
